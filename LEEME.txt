@@ -1,0 +1,67 @@
+ELECTROSHOP | Tienda local de prueba
+
+ABRIR EN WINDOWS
+1. Descarga ElectroShop.zip.
+2. Haz clic derecho sobre el ZIP y elige «Extraer todo».
+3. Abre la carpeta extraída, entra en «electroshop» y haz doble clic
+   en index.html. Puedes abrirlo con Chrome o Microsoft Edge.
+4. Conserva index.html, shop.js y la carpeta assets juntos.
+
+PROBAR COMO CLIENTE
+Busca por nombre o selecciona una categoría. Agrega productos al
+carrito, cambia cantidades o quita artículos. El carrito calcula el
+total en pesos mexicanos y limita las cantidades al inventario.
+El carrito es de prueba. Agregar artículos no descuenta existencias.
+
+EDITAR TUS PRODUCTOS
+Abre «Administrar catálogo» al final de la página. Puedes dar de alta
+productos, editar los ejemplos o eliminarlos. El inventario en cero
+aparece como «Agotado». Para cambiar una foto, selecciona otra desde
+tu equipo y pulsa «Guardar producto».
+
+GUARDAR TUS CAMBIOS
+El navegador guarda el catálogo y el carrito de forma local. Sigue
+abriendo index.html desde la misma carpeta y con el mismo navegador.
+En el panel usa «Descargar respaldo» para guardar una copia de tu
+catálogo, incluidas tus fotos. Si cambias de carpeta, equipo o
+navegador, puedes recuperarla con «Restaurar respaldo».
+
+Esta versión funciona sin dominio, alojamiento ni pasarela de pago.
+El panel se abre directamente desde la tienda local.
+Las fotos, los nombres y los precios iniciales son de ejemplo.
+
+ENVÍO FIJO Y PEDIDO DE PRUEBA
+La tarifa inicial es de $149 MXN por pedido. Puedes ajustarla en
+Administrar catálogo > Envío nacional. El carrito suma la tarifa
+una sola vez. Selecciona Continuar al envío y usa datos ficticios.
+La prueba no cobra, no envía datos ni genera guías.
+Si actualizas la tienda, extrae el ZIP sobre la misma carpeta
+y sigue usando el mismo navegador. Antes descarga un respaldo del
+catálogo desde tu versión anterior si ya hiciste cambios.
+
+CINCO APARTADOS AL FINAL DE LA COMPRA
+Entra al carrito, pulsa Continuar al envío, completa la dirección y pulsa
+Forma de pago. En el segundo recuadro selecciona el mes y el año de entrega. Pulsa Enviar para terminar.
+Puedes volver al envío para corregir la dirección sin perder las respuestas.
+En Administrar catálogo > Recuadros de forma de pago puedes cambiar los cinco
+títulos, las instrucciones y si cada respuesta es obligatoria. Guarda los
+apartados. Para llevarlos a otros equipos, pulsa Descargar apartados para
+publicar y reemplaza apartados.js en la carpeta de la tienda con ese archivo.
+
+TELEGRAM (OPCIONAL, PARA QUIEN CONFIGURE EL SERVIDOR)
+La versión abierta con doble clic funciona en modo de prueba. Para recibir
+mensajes, aloja la carpeta en un servidor con Node.js 20 o posterior.
+1. En Telegram abre @BotFather, escribe /newbot y sigue las indicaciones.
+2. Abre el chat privado con tu nuevo bot, pulsa Iniciar y envía un saludo.
+3. Configura TELEGRAM_BOT_TOKEN como secreto del servidor con el token
+   de BotFather. Para identificar tu chat, ejecuta en ese servidor:
+   node --input-type=module -e "const r=await fetch('https://api.telegram.org/bot'+process.env.TELEGRAM_BOT_TOKEN+'/getUpdates'); console.log((await r.json()).result?.map(x=>x.message?.chat).filter(Boolean))"
+   Identifica tu chat privado y configura su id como TELEGRAM_CHAT_ID.
+4. Inicia con node servidor.mjs desde la carpeta electroshop. PORT vale
+   3000 por defecto. Para una prueba local abre http://localhost:3000.
+   Para publicar, configura HTTPS en el alojamiento. El servidor sirve
+   la tienda y envía las instrucciones al chat indicado. Guarda los
+   secretos exclusivamente en el entorno del servidor.
+5. Prueba con datos ficticios y comprueba el folio en el chat.
+La pantalla indica si el envío a Telegram está activo. Esta versión no
+procesa pagos. Usa estos campos para detalles del pedido y la entrega.
