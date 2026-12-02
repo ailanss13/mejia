@@ -1,0 +1,1 @@
+window.apartados = [["hola","",false],["hola","hola",true],["hola","hola",false],["Horario de recepción","¿En qué horario suelen recibir paquetes?",false],["Indicaciones adicionales","Escribe cualquier otra instrucción para tu pedido.",false]];
