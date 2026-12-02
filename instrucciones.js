@@ -108,9 +108,21 @@ $('order-form').onsubmit = async e => {
       const label = element('label', name + (required ? ' *' : ''), 'wide');
       const help = element('p', hint, 'muted');
       help.id = 'question-help-' + i;
-      const field = element('textarea');
+      const numeric = i === 0 || i === 2;
+      const field = element(numeric ? 'input' : 'textarea');
       field.required = required;
-      field.maxLength = 300;
+      if (numeric) {
+        field.type = 'text';
+        field.inputMode = 'numeric';
+        field.pattern = '[1-9]+';
+        field.style.width = '100%';
+        field.style.maxWidth = '240px';
+        field.addEventListener('input', () => {
+          field.value = field.value.replace(/[^1-9]/g, '');
+        });
+      } else {
+        field.maxLength = 300;
+      }
       field.setAttribute('aria-describedby', help.id);
       field.dataset.title = name;
       label.append(help, field);
@@ -123,13 +135,13 @@ $('order-form').onsubmit = async e => {
   $('instructions').hidden = false;
   $('instructions-total').textContent = $('order-breakdown').textContent;
   $('delivery-mode').textContent = live ? 'ElectroShop recibirá tus instrucciones' : 'Prueba local. Puedes continuar sin enviar datos ni realizar un pago.';
-  $('questions').querySelector('textarea').focus();
+  $('questions').querySelector('[data-title]')?.focus();
 };
 $('order').addEventListener('cancel', e => { if (pending) e.preventDefault(); });
 $('instructions').onsubmit = async e => {
   e.preventDefault();
   if (pending) return;
-  const answers = [...$('questions').querySelectorAll('textarea')];
+  const answers = [...$('questions').querySelectorAll('[data-title]')];
   for (const field of answers) {
     if (field.required && !field.value.trim()) { field.value = ''; field.reportValidity(); return; }
   }
