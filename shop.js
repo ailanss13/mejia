@@ -74,7 +74,7 @@ function renderShop() {
     add.disabled = product.stock === 0;
     content.append(element('small', product.category), element('h3', product.name),
       element('p', product.description, 'muted'), element('p', m(product.cents), 'price'),
-      element('small', product.stock ? product.stock + ' disponibles' : 'Sin existencias'), add);
+      add);
     card.append(img, content);
     return card;
   });
@@ -261,6 +261,7 @@ $('remove-photo').onclick = () => {
   previewPhoto();
 };
 $('new-product').onclick = () => { edit(); feedback(''); };
+$('open-admin').style.display = 'none';
 $('open-admin').onclick = () => { $('shipping-price').value = shipping / 100; edit(); feedback(''); renderAdmin(); $('admin').showModal(); };
 const states = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas',
   'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México',
